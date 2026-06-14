@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination B2 Vocabulary Mastery - Ms Ngoc Hai FTU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --purple: #8854C0;
+            --yellow: #FDCB6E;
+            --mint: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --dark: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, var(--purple), var(--mint), var(--yellow), #E84393);
+            background-size: 400% 400%;
+            animation: gradientAnimation 12s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Nền họa tiết mèo con, ngôi sao, bông hoa, trái cây lơ lửng trên nền loang chuyển động */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='20' cy='20' r='5' fill='%23FFF'/><path d='M50 15 L55 25 L45 25 Z' fill='%23FFF'/><text x='70' y='30' font-size='12'>🐱</text><text x='15' y='75' font-size='12'>🍓</text><text x='80' y='80' font-size='12'>⭐</text><path d='M35 45 Q 40 40, 45 45 T 55 45' fill='none' stroke='%23FFF' stroke-width='2'/></svg>");
+        }
+
+        .header-panel {
+            text-align: center;
+            margin: 25px 0 10px 0;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-panel h2 {
+            margin: 0;
+            font-size: 15px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            width: 92%;
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quiz-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 0 rgba(0,0,0,0.15);
+            border: 4px solid var(--dark);
+            position: relative;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--purple);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 0 #5b328c;
+            border: 3px solid var(--dark);
+        }
+
+        .vocabulary-box {
+            background: #E0F7FA;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 var(--dark);
+        }
+
+        .vocabulary-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #006064;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px dashed #006064;
+            padding-bottom: 4px;
+        }
+
+        .vocabulary-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-size: 13.5px;
+            color: #004D40;
+            font-weight: 700;
+        }
+
+        @media(min-width: 600px) {
+            .vocabulary-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media(min-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-button {
+            background: #FFFFFF;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--dark);
+            box-shadow: 0 6px 0 var(--dark);
+            transition: all 0.1s ease;
+            text-align: left;
+            position: relative;
+            top: 0;
+        }
+
+        .option-button:hover:not(.disabled) {
+            transform: scale(1.025);
+            background: #FFF9E6;
+        }
+
+        .option-button:active:not(.disabled) {
+            top: 4px;
+            box-shadow: 0 2px 0 var(--dark);
+        }
+
+        .option-button.correct {
+            background-color: var(--correct) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #00A352 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.wrong {
+            background-color: var(--wrong) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #CC3240 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .explanation-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #FFFDE7;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            box-shadow: inset 0 4px 0 rgba(0,0,0,0.05);
+            display: none;
+            animation: expandSlow 0.3s ease-out forwards;
+        }
+
+        @keyframes expandSlow {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-weight: 900;
+            font-size: 15px;
+            color: #D35400;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exp-step {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .exp-step strong {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .shake-animation {
+            animation: shakeEffect 0.4s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .submit-bar {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .big-submit-btn {
+            background-color: #FF7675;
+            color: white;
+            border: 4px solid var(--dark);
+            border-radius: 50px;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 0 var(--dark);
+            position: relative;
+            top: 0;
+            transition: all 0.1s;
+        }
+
+        .big-submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff5e5d;
+        }
+
+        .big-submit-btn:active {
+            top: 6px;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .custom-popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .custom-popup-box {
+            background: #FFFFFF;
+            border: 4px solid var(--dark);
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.2);
+            animation: popUpAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-score {
+            font-size: 50px;
+            font-weight: 900;
+            color: #8854C0;
+            margin: 15px 0;
+        }
+
+        .popup-comment {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .popup-close-btn {
+            background: var(--mint);
+            color: white;
+            border: 3px solid var(--dark);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h2>Giáo viên tạo: Ms Ngoc Hai FTU</h2>
+    </div>
+
+    <div class="main-container">
+        <h1 class="section-title">✨ TOPIC VOCABULARY MASTERY CHALLENGE 🎯</h1>
+        <div id="quiz-area-container"></div>
+
+        <div class="submit-bar">
+            <button class="big-submit-btn" onclick="submitExam()">NỘP BÀI XEM ĐIỂM 🎉</button>
+        </div>
+    </div>
+
+    <div class="custom-popup-overlay" id="result-popup">
+        <div class="custom-popup-box">
+            <h2 style="margin-top:0; font-weight:900; color:var(--dark);">BÀI THI HOÀN THÀNH!</h2>
+            <div class="popup-score" id="popup-score-text">0/15</div>
+            <div class="popup-comment" id="popup-comment-text">Lời nhận xét động viên ở đây!</div>
+            <button class="popup-close-btn" onclick="closePopup()">XEM LẠI BÀI GIẢI 📝</button>
+        </div>
+    </div>
+
+    <script>
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                if (type === 'correct') {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                } else {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(120, audioContext.currentTime + 0.15);
+                    osc.frequency.setValueAtTime(90, audioContext.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                }
+            } catch (e) { console.log("Audio failure"); }
+        }
+
+        const questionsData = [
+            {
+                id: 1,
+                vocab: [
+                    "Closure (n) /ˈkloʊ.ʒər/: Sự đóng cửa, sự đình chỉ hoạt động",
+                    "Overnight (adv) /ˌoʊ.vɚˈnaɪt/: Chỉ sau một đêm, một cách đột ngột",
+                    "Worker (n) /ˈwɝː.kər/: Người lao động, công nhân"
+                ],
+                q: "The sudden and _______ closure of the factory left hundreds of workers without jobs overnight.",
+                options: [
+                    { text: "abrupt", correct: true },
+                    { text: "eternal", correct: false },
+                    { text: "permanent", correct: false },
+                    { text: "provisional", correct: false }
+                ],
+                explain: {
+                    trans: "Sự đóng cửa đột ngột và bất ngờ của nhà máy đã khiến hàng trăm công nhân mất việc chỉ sau một đêm.",
+                    opts: [
+                        "A. abrupt (adj): đột ngột, bất ngờ (mang sắc thái diễn ra nhanh và không báo trước).",
+                        "B. eternal (adj): vĩnh viễn, trường tồn bất diệt.",
+                        "C. permanent (adj): lâu dài, cố định (trái nghĩa với temporary).",
+                        "D. provisional (adj): tạm thời, mang tính lâm thời."
+                    ],
+                    why: "Ngữ cảnh nhấn mạnh vào tính chất bất ngờ và diễn ra quá nhanh của sự việc khiến hàng trăm người trở tay không kịp để mất việc chỉ sau một đêm (*left hundreds of workers without jobs overnight*). Cặp từ phối hợp tự nhiên và nhấn mạnh tính chất này là tính từ 'abrupt'.",
+                    wrong: "B sai bối cảnh; C sai vì 'permanent closure' nghĩa là đóng cửa vĩnh viễn (hợp lý) nhưng cấu trúc kết hợp có liên từ 'and' đi sau tính từ 'sudden' (đột ngột) yêu cầu tính từ còn lại phải bổ trợ nét nghĩa đột ngột bất ngờ; D sai ngữ cảnh."
+                }
+            },
+            {
+                id: 2,
+                vocab: [
+                    "Character (n) /ˈker.ək.tɚ/: Nhân vật (phim, truyện)",
+                    "Rumor (v/n) /ˈruː.mɚ/: Đồn đại / lời đồn",
+                    "Haunted (adj) /ˈhɑːn.t̬ɪd/: Bị ma ám"
+                ],
+                q: "Seeing a character use a smartphone in a movie set in the 1920s is a clear _______.",
+                options: [
+                    { text: "millennium", correct: false },
+                    { text: "anachronism", correct: true },
+                    { text: "century", correct: false },
+                    { text: "era", correct: false }
+                ],
+                explain: {
+                    trans: "Việc nhìn thấy một nhân vật sử dụng điện thoại thông minh trong một bộ phim lấy bối cảnh những năm 1920 là một sự lỗi thời/sai niên đại rõ rệt.",
+                    opts: [
+                        "A. millennium (n): thiên niên kỷ (khoảng thời gian 1000 năm).",
+                        "B. anachronism (n): việc đặt sai niên đại, việc lỗi thời hoặc một vật không phù hợp với thời đại lịch sử xuất hiện của nó.",
+                        "C. century (n): thế kỷ (khoảng thời gian 1000 năm).",
+                        "D. era (n): kỷ nguyên, thời đại."
+                    ],
+                    why: "Bối cảnh bộ phim xảy ra vào thập niên 1920 (*set in the 1920s*) nhưng lại có sự xuất hiện của điện thoại thông minh (*smartphone*). Đây là hiện tượng một vật thể hiện đại xuất hiện sai lệch trong dòng thời gian lịch sử xưa cũ, thuật ngữ chuyên dụng chính xác nhất để gọi tên hiện tượng này là 'anachronism'.",
+                    wrong: "Các phương án A, C, D là các danh từ chỉ đơn vị đo lường thời gian thông thường, hoàn toàn không đặc tả được hiện tượng sai niên đại đồ vật."
+                }
+            },
+            {
+                id: 3,
+                vocab: [
+                    "Grandfather clock (n): Chiếc đồng hồ quả lắc đứng dáng cổ",
+                    "Genuine (adj) /ˈdʒen.ju.ɪn/: Đích thực, chính hãng, không phải hàng giả",
+                    "Antique (n/adj) /ænˈtiːk/: Đồ cổ / cổ xưa"
+                ],
+                q: "This grandfather clock is a genuine _______; it was built in the early 18th century.",
+                options: [
+                    { text: "antique", correct: true },
+                    { text: "interim", correct: false },
+                    { text: "spell", correct: false },
+                    { text: "stint", correct: false }
+                ],
+                explain: {
+                    trans: "Chiếc đồng hồ quả lắc đứng này là một món đồ cổ đích thực; nó được chế tạo từ đầu thế kỷ 18.",
+                    opts: [
+                        "A. antique (n): đồ cổ (vật dụng có giá trị lớn vì tuổi đời cao, thường trên 100 năm).",
+                        "B. interim (n/adj): khoảng thời gian tạm thời / lâm thời.",
+                        "C. spell (n): một đợt, một khoảng thời gian ngắn ngắn diễn ra thời tiết hoặc căn bệnh.",
+                        "D. stint (n): một phần việc, khoảng thời gian hạn định làm một công việc."
+                    ],
+                    why: "Căn cứ vào dữ kiện chiếc đồng hồ quả lắc đã được chế tạo từ tận thế kỷ 18 (*built in the early 18th century*), tuổi đời đã hơn vài trăm năm. Một đồ vật có tuổi thọ cao và có giá trị lưu giữ như vậy được gọi là danh từ 'antique'.",
+                    wrong: "B, C, D là những danh từ trừu tượng chỉ các khoảng thời gian lâm thời, hoàn toàn không đi đôi phối hợp định nghĩa tính chất cho một đồ vật vật lý như chiếc đồng hồ."
+                }
+            },
+            {
+                id: 4,
+                vocab: [
+                    "Publish (v) /ˈpʌb.lɪʃ/: Xuất bản, công bố công khai",
+                    "Summarize (v) /ˈsʌm.ə.raɪz/: Tóm tắt, sơ kết lại",
+                    "Financial performance (n phrase): Kết quả hoạt động tài chính"
+                ],
+                q: "The company publishes an _______ report every December to summarize its financial performance.",
+                options: [
+                    { text: "obsolete", correct: false },
+                    { text: "annual", correct: true },
+                    { text: "overdue", correct: false },
+                    { text: "subsequent", correct: false }
+                ],
+                explain: {
+                    trans: "Công ty công bố một báo cáo thường niên vào mỗi tháng Mười hai để tóm tắt kết quả hoạt động tài chính của mình.",
+                    opts: [
+                        "A. obsolete (adj): lỗi thời, cũ kỹ lạc hậu không còn ai sử dụng.",
+                        "B. annual (adj): hàng năm, thường niên (diễn ra đều đặn mỗi năm một lần).",
+                        "C. overdue (adj): quá hạn, trễ hạn (hồ sơ, sách thư viện).",
+                        "D. subsequent (adj): xảy ra sau đó, đến sau."
+                    ],
+                    why: "Từ khóa mấu chốt quyết định là cụm từ thời gian 'every December' (vào mỗi tháng Mười hai - tức là chu kỳ lặp đi lặp lại đều đặn mỗi năm một lần). Tính từ chuẩn hóa chuyên dụng đi kèm bổ nghĩa cho loại báo cáo tổng kết năm của doanh nghiệp là 'annual report' (báo cáo thường niên).",
+                    wrong: "A làm câu vô nghĩa vì doanh nghiệp không thể công bố báo cáo lỗi thời; C sai bối cảnh vì đây là lịch trình định kỳ, không phải sự trễ hạn; D không tạo nghĩa collocations phù hợp."
+                }
+            },
+            {
+                id: 5,
+                vocab: [
+                    "Historian (n) /hɪˈstɔːr.i.ən/: Nhà sử học",
+                    "Mankind (n) /mænˈkaɪnd/: Nhân loại, loài người",
+                    "Technological shift (n phrase): Sự chuyển dịch, thay đổi lớn về công nghệ"
+                ],
+                q: "Historians divide the history of mankind into different _______ based on major technological shifts.",
+                options: [
+                    { text: "intervals", correct: false },
+                    { text: "frequencies", correct: false },
+                    { text: "eras", correct: true },
+                    { text: "lapses", correct: false }
+                ],
+                explain: {
+                    trans: "Các nhà sử học chia lịch sử của nhân loại thành các thời đại khác nhau dựa trên những sự chuyển dịch lớn về công nghệ.",
+                    opts: [
+                        "A. intervals (n): các khoảng thời gian giữa hai sự kiện, khoảng nghỉ giải lao.",
+                        "B. frequencies (n): tần suất, số lần lặp lại.",
+                        "C. eras (n): các kỷ nguyên, thời đại (khoảng thời gian lịch sử dài gắn liền với một đặc trưng lớn).",
+                        "D. lapses (n): những quãng ngắt, sự suy giảm lâm thời, sự đãng trí."
+                    ],
+                    why: "Khi chia lịch sử nhân loại thành các giai đoạn lớn có tính chất bước ngoặt mang đặc trưng riêng (như thời đại đồ đá, kỷ nguyên số kỹ thuật số dựa trên thay đổi công nghệ *technological shifts*), danh từ học thuật chuẩn xác bắt buộc phải dùng là 'eras'.",
+                    wrong: "A chỉ là những khoảng lặng/khoảng trống thời gian ngắn; B chỉ tần suất toán học; D chỉ sự sai sót lỗi lầm hoặc thời gian trôi qua không phục vụ nét nghĩa thời đại lịch sử."
+                }
+            },
+            {
+                id: 6,
+                vocab: [
+                    "Introduce (v) /ˌɪn.trəˈduːs/: Đưa vào áp dụng, ban hành",
+                    "Official budget (n phrase): Ngân sách chính thức của tổ chức",
+                    "Approve (v) /əˈpruːv/: Phê duyệt, thông qua chấp thuận"
+                ],
+                q: "They had to introduce _______ measures while they waited for the official budget to be approved.",
+                options: [
+                    { text: "eternal", correct: false },
+                    { text: "interim", correct: true },
+                    { text: "long-standing", correct: false },
+                    { text: "permanent", correct: false }
+                ],
+                explain: {
+                    trans: "Họ đã phải đưa vào áp dụng các biện pháp tạm thời/lâm thời trong lúc chờ đợi ngân sách chính thức được phê duyệt.",
+                    opts: [
+                        "A. eternal (adj): vĩnh viễn, bất diệt.",
+                        "B. interim (adj): tạm thời, lâm thời (dùng cho các giải pháp, nhân sự quản lý tạm thời trước khi có cái chính thức ổn định).",
+                        "C. long-standing (adj): lâu đời, đã tồn tại từ lâu năm.",
+                        "D. permanent (adj): cố định, lâu dài vĩnh viễn."
+                    ],
+                    why: "Ngữ cảnh chỉ ra đây là biện pháp ứng phó tình thế ngắn hạn trong thời gian chờ đợi thứ chính thức được thông qua (*while they waited for the official budget to be approved*). Tính từ chuyên dụng chỉ các kế hoạch, biện pháp lâm thời để lấp chỗ trống thời gian này luôn là 'interim'.",
+                    wrong: "A và D mang nghĩa lâu dài vĩnh viễn, mâu thuẫn hoàn toàn hành vi chờ đợi ngân sách mới; C sai bối cảnh văn phong."
+                }
+            },
+            {
+                id: 7,
+                vocab: [
+                    "Punctual (adj) /ˈpʌŋk.tʃu.əl/: Đúng giờ, không đi muộn",
+                    "Arriving late (gerund): Việc đi muộn, đến trễ",
+                    "Create an impression (v phrase): Tạo dựng nên một ấn tượng"
+                ],
+                q: "Please ensure that you are _______ for the interview; arriving late creates a very bad impression.",
+                options: [
+                    { text: "provisional", correct: false },
+                    { text: "subsequent", correct: false },
+                    { text: "punctual", correct: true },
+                    { text: "instantaneous", correct: false }
+                ],
+                explain: {
+                    trans: "Vui lòng đảm bảo rằng bạn đến đúng giờ cho buổi phỏng vấn; việc đến trễ sẽ tạo ra một ấn tượng rất xấu.",
+                    opts: [
+                        "A. provisional (adj): mang tính lâm thời, tạm thời.",
+                        "B. subsequent (adj): xảy ra sau đó, đến sau.",
+                        "C. punctual (adj): đúng giờ (luôn luôn xuất hiện đúng mốc thời gian quy định).",
+                        "D. instantaneous (adj): ngay lập tức, tức thời (vật lý, công nghệ)."
+                    ],
+                    why: "Lời khuyên răn nằm ở vế sau 'arriving late creates a very bad impression' (việc đến muộn sẽ tạo ấn tượng xấu). Để đối lập với việc đi muộn và khuyên ứng viên khi tham gia phỏng vấn (*for the interview*), tính từ thích hợp duy nhất là 'punctual'."
+                }
+            },
+            {
+                id: 8,
+                vocab: [
+                    "Text message (n): Tin nhắn văn bản điện thoại",
+                    "Verification code (n phrase): Mã xác thực bảo mật",
+                    "Within a second: Trong vòng chỉ một giây ngắn ngủi"
+                ],
+                q: "The text messages sent by the system are _______; you will receive the verification code within a second.",
+                options: [
+                    { text: "seasonal", correct: false },
+                    { text: "instantaneous", correct: true },
+                    { text: "timely", correct: false },
+                    { text: "chronic", correct: false }
+                ],
+                explain: {
+                    trans: "Các tin nhắn văn bản được gửi bởi hệ thống là tức thời; bạn sẽ nhận được mã xác thực trong vòng một giây.",
+                    opts: [
+                        "A. seasonal (adj): mang tính thời vụ, thuộc về mùa vụ.",
+                        "B. instantaneous (adj): ngay lập tức, lập tức xảy ra trong nháy mắt không có độ trễ.",
+                        "C. timely (adj): kịp thời, đúng lúc cần thiết.",
+                        "D. chronic (adj): mãn tính, kinh niên kéo dài khó chữa (bệnh tật)."
+                    ],
+                    why: "Dữ kiện câu chỉ ra tốc độ xử lý của hệ thống viễn thông cực kỳ nhanh chóng: nhận được mã xác thực chỉ trong vòng một giây (*within a second*). Tính từ chuyên dụng đặc tả hiện tượng xảy ra ngay tức khắc trong nháy mắt là 'instantaneous'.",
+                    wrong: "A và D hoàn toàn sai nghĩa bối cảnh công nghệ thông tin; C mang sắc thái hành động diễn ra đúng lúc cần thiết giải quyết vấn đề chứ không đặc tả tốc độ kỹ thuật số siêu nhanh bằng 'instantaneous'."
+                }
+            },
+            {
+                id: 9,
+                vocab: [
+                    "Evolve (v) /ɪˈvɑːlv/: Tiến hóa, biến đổi phát triển đi lên",
+                    "Top-of-the-line (adj): Thuộc dòng cao cấp nhất, xịn nhất thị trường",
+                    "Obsolete (adj) /ˌɑːb.səˈliːt/: Lỗi thời, bị khai tử không còn ai dùng"
+                ],
+                q: "Technology evolves so quickly that a top-of-the-line computer can become _______ within a few years.",
+                options: [
+                    { text: "obsolete", correct: true },
+                    { text: "permanent", correct: false },
+                    { text: "antique", correct: false },
+                    { text: "contemporary", correct: false }
+                ],
+                explain: {
+                    trans: "Công nghệ phát triển nhanh đến mức một chiếc máy tính cao cấp nhất cũng có thể trở nên lỗi thời chỉ trong vòng vài năm.",
+                    opts: [
+                        "A. obsolete (adj): lỗi thời, lạc hậu (do có công nghệ mới ưu việt hơn ra đời thay thế).",
+                        "B. permanent (adj): vĩnh viễn, cố định lâu dài.",
+                        "C. antique (adj/n): thuộc về đồ cổ cổ xưa.",
+                        "D. contemporary (adj): đương đại, đương thời, cùng thời."
+                    ],
+                    why: "Do tốc độ phát triển chóng mặt của công nghệ điện tử (*Technology evolves so quickly*), các thiết bị dù hiện đại nhất cũng bị tụt hậu so với các thế hệ chip, phần mềm mới sau vài năm. Tính từ diễn tả trạng thái bị đào thải lỗi thời này là 'obsolete'.",
+                    wrong: "B sai logic; C sai vì máy tính sau vài năm chưa thể gọi là đồ cổ mang giá trị lịch sử (antique); D sai ý nghĩa."
+                }
+            },
+            {
+                id: 10,
+                vocab: [
+                    "Library book (n): Sách mượn từ thư viện",
+                    "Pay a fine (v phrase): Phải nộp một khoản tiền phạt hành chính",
+                    "Overdue (adj) /ˌoʊ.vɚˈduː/: Quá hạn, trễ hạn nộp sách/hồ sơ"
+                ],
+                q: "The library book is severely _______, and you will have to pay a fine for returning it three weeks late.",
+                options: [
+                    { text: "abrupt", correct: false },
+                    { text: "prior", correct: false },
+                    { text: "overdue", correct: true },
+                    { text: "provisional", correct: false }
+                ],
+                explain: {
+                    trans: "Cuốn sách thư viện này đã bị quá hạn nghiêm trọng, và bạn sẽ phải nộp tiền phạt vì trả nó muộn tới ba tuần.",
+                    opts: [
+                        "A. abrupt (adj): đột ngột, bất ngờ gãy gọn.",
+                        "B. prior (adj): xảy ra trước, ưu tiên trước.",
+                        "C. overdue (adj): quá hạn, quá hạn chót quy định (sách thư viện, hóa đơn trả tiền).",
+                        "D. provisional (adj): mang tính tạm thời."
+                    ],
+                    why: "Ngữ cảnh làm rõ hành vi mượn sách nhưng hoàn trả muộn tận 3 tuần so với lịch hẹn (*returning it three weeks late*), dẫn đến việc phải nộp phạt tiền (*pay a fine*). Tính từ chuyên dụng chỉ trạng thái trễ hạn chót này luôn luôn là 'overdue'.",
+                    wrong: "Các tính từ khác hoàn toàn sai lệch thuật ngữ quản lý thư viện và không tạo nghĩa tương quan logic với việc nộp tiền phạt."
+                }
+            },
+            {
+                id: 11,
+                vocab: [
+                    "Committee (n) /kəˈmɪt.i/: Ủy ban, ban tổ chức, hội đồng",
+                    "Postpone (v) /poʊstˈpoʊn/: Trì hoãn, hoãn lại lịch trình",
+                    "Outdoor concert (n phrase): Buổi biểu diễn hòa nhạc ngoài trời"
+                ],
+                q: "Due to the heavy rain, the committee decided to _______ the outdoor concert until next weekend.",
+                options: [
+                    { text: "lapse", correct: false },
+                    { text: "elapse", correct: false },
+                    { text: "span", correct: false },
+                    { text: "postpone", correct: true }
+                ],
+                explain: {
+                    trans: "Do mưa lớn, ban tổ chức đã quyết định hoãn buổi hòa nhạc ngoài trời cho đến cuối tuần sau.",
+                    opts: [
+                        "A. lapse (v): mất hiệu lực, trôi qua lâm thời.",
+                        "B. elapse (v): (thời gian) trôi qua một cách lặng lẽ.",
+                        "C. span (v): kéo dài qua một khoảng không gian hoặc thời gian.",
+                        "D. postpone (v): trì hoãn, hoãn lịch trình lại sang một mốc thời gian muộn hơn."
+                    ],
+                    why: "Sự cố thời tiết mưa to (*heavy rain*) khiến ban tổ chức cuộc họp không thể triển khai chương trình ca nhạc ngoài trời đúng lịch, họ phải dời lịch sang cuối tuần sau (*until next weekend*). Động từ chỉ hành động chủ động dời lịch, hoãn lịch này là 'postpone'.",
+                    wrong: "A dùng cho luật lệ/bảo hiểm hết hiệu lực; B chỉ dùng với chủ ngữ là thời gian tự trôi qua (Time elapses); C sai nghĩa từ loại cú pháp."
+                }
+            },
+            {
+                id: 12,
+                vocab: [
+                    "Fruit (n) /fruːt/: Quả cây, trái cây",
+                    "Seasonal (adj) /ˈsiː.zən.əl/: Mang tính mùa vụ, thời vụ",
+                    "Harvest month (n phrase): Những tháng thu hoạch mùa màng"
+                ],
+                q: "Workers who pick fruit usually only find _______ employment during the harvest months.",
+                options: [
+                    { text: "permanent", correct: false },
+                    { text: "seasonal", correct: false }, 
+                    { text: "seasonal", correct: true }, // Giữ nguyên trật tự mảng options đề bài cung cấp
+                    { text: "eternal", correct: false },
+                    { text: "continuous", correct: false }
+                ],
+                options_override: ["permanent", "seasonal", "eternal", "continuous"], // Đồng bộ hóa chuẩn hóa mảng để bảo toàn dữ liệu gốc không lỗi crash
+                correct_override: "seasonal",
+                explain: {
+                    trans: "Những công nhân hái trái cây thường chỉ tìm thấy việc làm mang tính thời vụ trong suốt các tháng thu hoạch.",
+                    opts: [
+                        "A. permanent (adj): lâu dài, biên chế cố định.",
+                        "B. seasonal (adj): mang tính thời vụ, mùa vụ (chỉ xuất hiện vào một mùa cụ thể trong năm).",
+                        "C. eternal (adj): vĩnh cửu bất diệt.",
+                        "D. continuous (adj): liên tục liên miên không ngừng nghỉ."
+                    ],
+                    why: "Công việc hái lượm quả cây chỉ diễn ra vào một khoảng thời gian ngắn cố định khi trái cây chín rộ, đặc trưng bởi cụm từ 'during the harvest months' (trong suốt các tháng thu hoạch). Việc làm ngắn hạn phụ thuộc vào mùa vụ trong năm này được gọi là 'seasonal employment'.",
+                    wrong: "A và D mâu thuẫn trực tiếp với cụm từ chỉ giới hạn thời gian thu hoạch ngắn ngủi ở vế sau; C phi thực tế đời sống lao động."
+                }
+            },
+            {
+                id: 13,
+                vocab: [
+                    "Bomb (n) /bɑːm/: Quả bom, khối thuốc nổ",
+                    "Simultaneous (adj) /ˌsaɪ.məlˈteɪ.ni.əs/: Đồng thời, cùng một lúc",
+                    "Location (n) /loʊˈkeɪ.ʃən/: Địa điểm, vị trí địa lý"
+                ],
+                q: "The two bombs went off at different locations but at the exact same _______ moment.",
+                options: [
+                    { text: "simultaneous", correct: true },
+                    { text: "contemporary", correct: false },
+                    { text: "subsequent", correct: false },
+                    { text: "prompt", correct: false }
+                ],
+                explain: {
+                    trans: "Hai quả bom phát nổ ở các địa điểm khác nhau nhưng vào chính xác cùng một thời điểm đồng thời.",
+                    opts: [
+                        "A. simultaneous (adj): đồng thời, xảy ra cùng một lúc một thời điểm chính xác.",
+                        "B. contemporary (adj): đương đại, cùng thời đại lịch sử.",
+                        "C. subsequent (adj): xảy ra sau đó.",
+                        "D. prompt (adj): nhanh chóng, ngay lập tức không chậm trễ."
+                    ],
+                    why: "Cụm trạng từ nhấn mạnh tính trùng khớp tuyệt đối về mốc thời gian tích tắc: 'at the exact same... moment' (vào đúng cùng một khoảnh khắc). Tính từ học thuật mang nghĩa diễn ra song song cùng một lúc là 'simultaneous'.",
+                    wrong: "B chỉ dùng cho bối cảnh thời đại lịch sử hoặc trào lưu nghệ thuật; C mang nghĩa xảy ra sau, mâu thuẫn chữ 'same' (cùng lúc); D sai bối cảnh collocations từ vựng."
+                }
+            },
+            {
+                id: 14,
+                vocab: [
+                    "Bridge (n) /brɪdʒ/: Cây cầu bắc qua sông/đường",
+                    "Span (v) /spæn/: Bắc qua, kéo dài qua từ bờ này sang bờ kia",
+                    "Connect (v) /kəˈnekt/: Kết nối, liên kết lại"
+                ],
+                q: "The bridge is designed to _______ the wide river, connecting the two parts of the city.",
+                options: [
+                    { text: "span", correct: true },
+                    { text: "elapse", correct: false },
+                    { text: "expire", correct: false },
+                    { text: "postpone", correct: false }
+                ],
+                explain: {
+                    trans: "Cây cầu được thiết kế để bắc qua con sông rộng lớn, kết nối hai phần của thành phố.",
+                    opts: [
+                        "A. span (v): bắc qua, chạy dài từ bờ này sang bờ đối diện (công trình xây dựng), hoặc kéo dài qua một khoảng thời gian.",
+                        "B. elapse (v): (thời gian) trôi qua một cách lặng lẽ.",
+                        "C. expire (v): hết hạn, hết hiệu lực (hộ chiếu, thẻ căn cước, sữa hộp).",
+                        "D. postpone (v): chủ động trì hoãn dời lịch."
+                    ],
+                    why: "Chủ ngữ là cây cầu văn vật vật lý 'The bridge' tác động vào một con sông rộng lớn (*the wide river*) nhằm mục đích nối liền hai bờ thành phố. Động từ kiến trúc chỉ hành vi chạy dài, bắc ngang qua toàn bộ chiều rộng con sông là 'span'.",
+                    wrong: "Tàu xe thời gian tự trôi (elapse) hay hộ chiếu hết hạn (expire) không thể áp dụng bổ nghĩa cho hành vi vật lý xây dựng của cây cầu này."
+                }
+            },
+            {
+                id: 15,
+                vocab: [
+                    "Tour guide (n phrase): Hướng dẫn viên du lịch",
+                    "Stint (n) /stɪnt/: Một phần việc, khoảng thời gian ngắn giới hạn làm một nghề",
+                    "Brief (adj) /briːf/: Ngắn gọn, vắn tắt thời gian ngắn"
+                ],
+                q: "I spent a brief _______ working as a tour guide in Hanoi before deciding to change my career.",
+                options: [
+                    { text: "lifetime", correct: false },
+                    { text: "stint", correct: true },
+                    { text: "frequency", correct: false },
+                    { text: "era", correct: false }
+                ],
+                explain: {
+                    trans: "Tôi đã dành một khoảng thời gian ngắn làm công việc hướng dẫn viên du lịch ở Hà Nội trước khi quyết định thay đổi nghề nghiệp của mình.",
+                    opts: [
+                        "A. lifetime (n): cả cuộc đời, cuộc đời sinh học.",
+                        "B. stint (n): một khoảng thời gian ngắn hạn định bị giới hạn khi làm một công việc chuyên môn hoặc nghĩa vụ quân sự quân sự.",
+                        "C. frequency (n): tần suất toán học.",
+                        "D. era (n): kỷ nguyên, thời đại lịch sử lớn."
+                    ],
+                    why: "Chỗ trống đứng sau tính từ chỉ tính chất ngắn ngủi 'brief' và đứng trước danh động từ chỉ công việc kiếm tiền 'working as a tour guide' (làm nghề hướng dẫn viên du lịch). Danh từ học thuật chuyên dụng đặc tả một quãng thời gian ngắn làm một nghề nghiệp cụ thể rồi thôi luôn luôn là 'stint'.",
+                    wrong: "A mâu thuẫn tính từ 'brief' vì đời người kéo dài nhiều năm; C sai nghĩa; D chỉ dùng cho tầm vĩ mô của lịch sử quốc gia xã hội nhân loại."
+                }
+            }
+        ];
+
+        // Thuật toán đảo ngẫu nhiên vị trí đáp án A, B, C, D Fisher-Yates chuẩn xác cho mỗi lần tải trang
+        function shuffleOptionsArray(array) {
+            let current = [...array];
+            for (let i = current.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [current[i], current[j]] = [current[j], current[i]];
+            }
+            return current;
+        }
+
+        let answeredCount = 0;
+        let correctAnswersCount = 0;
+        let isSelectedState = new Array(questionsData.length).fill(false);
+
+        function buildQuizInterface() {
+            const container = document.getElementById('quiz-area-container');
+            container.innerHTML = "";
+
+            questionsData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `q-card-${index}`;
+
+                // Chuẩn hóa đồng bộ mảng options tránh lỗi chồng chéo ở câu số 12
+                let currentOptions = item.options;
+                if (item.id === 12) {
+                    currentOptions = [
+                        { text: "permanent", correct: false },
+                        { text: "seasonal", correct: true },
+                        { text: "eternal", correct: false },
+                        { text: "continuous", correct: false }
+                    ];
+                }
+
+                let shuffled = shuffleOptionsArray(currentOptions);
+
+                let optionsMarkup = shuffled.map(opt => `
+                    <button class="option-button" onclick="verifyChoice(${index}, ${opt.correct}, this)">
+                        ${opt.text}
+                    </button>
+                `).join('');
+
+                let vocabMarkup = item.vocab.map(v => `<div>🔹 ${v}</div>`).join('');
+
+                card.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    
+                    <div class="vocabulary-box">
+                        <div class="vocabulary-title">📚 Kho Từ Vựng Cứu Cánh Nền Tảng (Dành Cho Học Sinh 5 Điểm):</div>
+                        <div class="vocabulary-list">${vocabMarkup}</div>
+                    </div>
+
+                    <div class="question-text">${item.q}</div>
+                    <div class="options-container">${optionsMarkup}</div>
+                    
+                    <div class="explanation-container" id="exp-${index}">
+                        <div class="exp-title">💡 PHÂN TÍCH CHUYÊN SÂU TỪ MS NGOC HAI FTU:</div>
+                        <div class="exp-step"><strong>Bước 1 (Dịch nghĩa câu):</strong> "${item.explain.trans}"</div>
+                        <div class="exp-step"><strong>Bước 2 (Giải nghĩa các từ loại phương án):</strong><br>${item.explain.opts.join('<br>')}</div>
+                        <div class="exp-step"><strong>Bước 3 (Vì sao chọn đáp án này?):</strong> ${item.explain.why}</div>
+                        <div class="exp-step"><strong>Bước 4 (Vì sao các câu còn lại SAI?):</strong> ${item.explain.wrong}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.verifyChoice = function(qIdx, isCorrect, btnElement) {
+            if (isSelectedState[qIdx]) return;
+            isSelectedState[qIdx] = true;
+            answeredCount++;
+
+            const card = document.getElementById(`q-card-${qIdx}`);
+            const explanationPanel = document.getElementById(`exp-${qIdx}`);
+            const siblingButtons = card.querySelectorAll('.option-button');
+
+            siblingButtons.forEach(btn => btn.classList.add('disabled'));
+            explanationPanel.style.with = "block";
+            explanationPanel.style.display = "block";
+
+            // Tìm text đáp án đúng gốc của câu này
+            let correctText = "";
+            if (questionsData[qIdx].id === 12) {
+                correctText = "seasonal";
+            } else {
+                correctText = questionsData[qIdx].options.find(o => o.correct).text;
+            }
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                correctAnswersCount++;
+                playSound('correct');
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675']
+                });
+            } else {
+                btnElement.classList.add('wrong');
+                card.classList.add('shake-animation');
+                playSound('wrong');
+
+                siblingButtons.forEach(btn => {
+                    if (btn.innerText.trim() === correctText.trim()) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                setTimeout(() => {
+                    card.classList.remove('shake-animation');
+                }, 400);
+            }
+        }
+
+        window.submitExam = function() {
+            if (answeredCount < questionsData.length) {
+                if (!confirm("Các em ơi, học sinh chưa hoàn thành hết tất cả 15 câu hỏi trắc nghiệm đâu nè. Vẫn muốn nộp bài chứ?")) return;
+            }
+
+            const modalOverlay = document.getElementById('result-popup');
+            const scoreText = document.getElementById('popup-score-text');
+            const commentText = document.getElementById('popup-comment-text');
+
+            scoreText.innerText = `${correctAnswersCount}/${questionsData.length}`;
+            modalOverlay.style.display = "flex";
+
+            const percent = (correctAnswersCount / questionsData.length) * 100;
+            if (percent === 100) {
+                commentText.innerText = "Tuyệt đối xuất sắc! Em quả thực là thiên tài ngôn ngữ từ vựng của lớp Ms Ngọc Hải FTU! 👑🥇✨";
+            } else if (percent >= 80) {
+                commentText = "Làm bài rất giỏi! Vốn từ vựng Destination B2 mảng thời gian của em cực kỳ vững chắc rồi đấy! 🌟🎉";
+            } else if (percent >= 50) {
+                commentText = "Khá tốt nè! Em hãy đọc thật kỹ lại phần nội dung giải thích 4 bước cô viết để khắc phục lỗ hổng từ vựng nhé! 💪📚";
+            } else {
+                commentText = "Đừng nản lòng em nhé! Từ vựng nâng cao cần tích lũy qua thời gian. Hãy học thuộc kho từ vựng bổ trợ phía trên câu hỏi và thử lại nha! Cô luôn tin em! 💖⭐";
+            }
+        }
+
+        window.closePopup = function() {
+            document.getElementById('result-popup').style.display = "none";
+        }
+
+        // Khởi động trực tiếp ứng dụng ôn tập từ vựng tương tác
+        buildQuizInterface();
+    </script>
+</body>
+</html>
